@@ -1,0 +1,74 @@
+Incident Report – Scenario 1: Brute-Force Attack
+
+Incident ID: INC-001
+Date: 22/08/2025
+Reported by: SOC Analyst (Trainee)
+
+1. Summary
+
+On [insert date/time], repeated failed login attempts were detected on the Ubuntu victim VM. The attack pattern indicated a brute-force attempt targeting SSH login. The Wazuh agent generated alerts that were forwarded to the Wazuh Manager/SIEM for analysis.
+
+2. Detection
+
+Tool Used: Wazuh + Syslog Monitoring
+
+Alert Source: /var/log/auth.log
+
+Indicators of Compromise (IOCs):
+
+Multiple failed SSH login attempts (sshd: Failed password)
+
+Source IP: 192.168.56.102 (Kali Attacker VM)
+
+Target User: root and other system users
+
+3. Attack Details
+
+Type of Attack: Brute-force (SSH password guessing)
+
+Technique Used: Hydra brute-forcing SSH
+
+Observed Behavior:
+
+High frequency of login attempts within a short period
+
+Multiple account names tested
+
+Successful login eventually detected with weak password
+
+4. Impact
+
+Unauthorized login attempt detected.
+
+Potential risk of privilege escalation if the attacker gains root access.
+
+System account lockouts and resource usage spikes observed.
+
+5. Response Actions Taken
+
+Monitored Wazuh alerts for failed login attempts.
+
+Identified attacker IP address from logs.
+
+Applied temporary block using ufw deny from 192.168.56.101.
+
+Recommended enforcing stronger SSH security:
+
+Disable root login.
+
+Use key-based authentication.
+
+Enable Fail2Ban or similar protection.
+
+6. Lessons Learned
+
+Continuous monitoring of SSH logs is crucial for detecting brute-force attacks.
+
+Strong password policies and key-based authentication must be enforced.
+
+Automated blocking tools (Fail2Ban, Wazuh active response) help mitigate brute-force attempts quickly.
+
+7. Status
+
+✅ Incident contained.
+🚨 Further hardening required
