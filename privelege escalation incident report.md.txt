@@ -1,0 +1,75 @@
+📝 Incident Report – Privilege Escalation Attempt
+
+Date: 25-08-2025
+Incident ID: INC-2025-003
+Reported by: SOC Team
+
+1. Summary
+
+On 25-08-2025, the SOC detected a privilege escalation attempt on the Linux server server01. The attacker leveraged a vulnerable script located in /tmp/fake_malware.sh and attempted to gain root privileges by exploiting weak file permissions and SUID binaries.
+
+2. Detection
+
+Detection Source: SIEM (Splunk) alert for suspicious execution in /tmp/ directory.
+
+Alert Trigger: command=chmod u+s /bin/bash flagged as potential privilege escalation.
+
+Logs Reviewed: /var/log/auth.log, /var/log/syslog.
+
+Indicators of Compromise (IoCs):
+
+File created: /tmp/fake_malware.sh
+
+Suspicious command: chmod u+s /bin/bash
+
+Failed sudo attempts with non-root users
+
+3. Impact
+
+Target System: server01
+
+Affected Users: None (no successful privilege escalation achieved).
+
+Business Impact: Minimal – attempt was detected and blocked before root access was obtained.
+
+4. Containment
+
+Disabled the malicious script /tmp/fake_malware.sh.
+
+Killed active suspicious processes tied to the attacker’s session.
+
+Blocked the attacker’s IP 192.168.1.50 at the firewall.
+
+Disabled non-essential accounts that were targeted.
+
+5. Eradication
+
+Removed the malicious file /tmp/fake_malware.sh.
+
+Patched SUID vulnerabilities by auditing and removing unnecessary SUID binaries.
+
+Updated Linux system packages to latest secure versions.
+
+Reset passwords for targeted user accounts.
+
+6. Recovery
+
+Verified system integrity using chkrootkit and rkhunter.
+
+Restored /bin/bash permissions to default.
+
+Enabled stricter monitoring of /tmp directory execution.
+
+Brought system back to production after ensuring no persistence mechanisms were left behind.
+
+7. Lessons Learned
+
+Need to restrict /tmp execution permissions.
+
+Periodic audits of SUID binaries should be enforced.
+
+Implement stricter user privilege management.
+
+Increase SIEM alert coverage for privilege escalation techniques.
+
+Incident Status: ✅ Closed (Attempt blocked, no compromise).
